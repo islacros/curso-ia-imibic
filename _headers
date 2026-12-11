@@ -1,0 +1,9 @@
+# Cabeceras para Netlify / Cloudflare Pages (se ignora en otros hostings)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cache-Control: public, max-age=300, must-revalidate
+/sw.js
+  Cache-Control: no-cache
+/config.js
+  Cache-Control: no-cache

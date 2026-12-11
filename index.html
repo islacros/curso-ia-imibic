@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>IA práctica en el IMIBIC · Aula</title>
+<meta name="description" content="Plataforma de aula del curso de IA práctica para investigación biomédica y práctica clínica del IMIBIC.">
+<meta name="theme-color" content="#0b4f3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="sync.js" defer></script>
+<script src="content.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <strong>IA práctica · IMIBIC</strong>
+      <span class="sub">Lunes 14 dic 2026 · 9:00–12:00</span>
+    </div>
+    <div class="top-right">
+      <a id="profileBtn" class="chip" href="#perfil">Elige perfil</a>
+      <span id="conn" class="conn" role="status" aria-live="polite" data-mode="connecting"><span class="dot" aria-hidden="true"></span><span class="txt">Conectando…</span></span>
+    </div>
+  </div>
+  <nav id="nav" class="nav" aria-label="Bloques del curso"></nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="perfil" class="card" aria-labelledby="perfil-h">
+    <h2 id="perfil-h">Tu perfil</h2>
+    <p class="muted">Los ejercicios y los prompts se adaptan a tu trabajo. Se guarda solo en este dispositivo; puedes cambiarlo cuando quieras.</p>
+    <div id="profiles" class="profiles" role="group" aria-label="Perfiles"></div>
+    <div class="tools" aria-label="Abrir herramientas de IA">
+      <span class="muted">Abre tu IA en otra pestaña:</span>
+      <span id="toolLinks" class="toollinks"></span>
+    </div>
+  </section>
+
+  <div id="blocks"></div>
+
+  <noscript><p class="card warn">Esta plataforma necesita JavaScript activado.</p></noscript>
+</main>
+
+<footer class="foot">
+  <p>Esta web no recoge datos personales ni respuestas: tu perfil, tus casillas y tus notas se guardan solo en tu dispositivo. Todo el material de ejemplo es ficticio.</p>
+  <p><a href="presentador.html">Panel del ponente</a></p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

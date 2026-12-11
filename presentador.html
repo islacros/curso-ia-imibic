@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Panel del ponente · IA práctica IMIBIC</title>
+<meta name="theme-color" content="#0b4f3d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="sync.js" defer></script>
+<script src="content.js" defer></script>
+<script src="presenter.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><strong>Panel del ponente</strong><span class="sub">IA práctica · IMIBIC · 14 dic 2026</span></div>
+    <div class="top-right">
+      <a class="chip" href="index.html" target="_blank" rel="noopener">Vista asistente ↗</a>
+      <span id="conn" class="conn" role="status" aria-live="polite" data-mode="connecting"><span class="dot" aria-hidden="true"></span><span class="txt">Conectando…</span></span>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="login" class="card login" aria-labelledby="login-h">
+    <h2 id="login-h">Acceso del ponente</h2>
+    <p class="muted" id="loginHelp">La clave se comprueba en el servidor (Supabase). No se guarda en el código de la web.</p>
+    <form id="loginForm" class="unlock">
+      <label for="key">Clave de ponente</label>
+      <input type="password" id="key" autocomplete="current-password" required>
+      <button type="submit" class="primary">Entrar</button>
+    </form>
+    <p id="loginMsg" class="msg" aria-live="polite"></p>
+  </section>
+
+  <div id="panel" hidden>
+    <div class="pgrid">
+      <section class="card" aria-labelledby="now-h">
+        <h2 id="now-h" class="hidden">Hora y agenda</h2>
+        <div class="row"><span id="clock" class="big" aria-live="off">--:--</span><span id="dayNote" class="muted"></span></div>
+        <p id="agendaNow" class="goal"></p>
+        <p id="agendaNext" class="muted"></p>
+        <div class="row">
+          <button type="button" id="syncAgenda" class="primary">Desbloquear hasta lo que marca la agenda</button>
+        </div>
+        <p id="stateInfo" class="muted"></p>
+        <p id="actMsg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="codes-h">
+        <div class="row"><h2 id="codes-h">Códigos de respaldo</h2>
+          <button type="button" id="toggleCodes" class="small" aria-expanded="false" aria-controls="codesWrap">Mostrar</button></div>
+        <p class="muted">Díctalos solo si la red falla: el asistente los introduce en su bloque y lo desbloquea en su dispositivo.</p>
+        <div id="codesWrap" hidden></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="blocks-h">
+      <h2 id="blocks-h">Bloques</h2>
+      <ul id="blist" class="blist"></ul>
+      <div class="row">
+        <button type="button" id="unlockAll">Desbloquear todo</button>
+        <button type="button" id="resetAll">Reiniciar (bloquear todo)</button>
+        <button type="button" id="logout" class="small">Salir</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="script-h">
+      <h2 id="script-h">Guion del bloque</h2>
+      <div class="row"><label for="scriptSel">Bloque:</label><select id="scriptSel"></select></div>
+      <div id="script"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

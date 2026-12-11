@@ -1,0 +1,197 @@
+/* Panel del ponente: desbloqueo en tiempo real, agenda, códigos de respaldo y guion. */
+(function () {
+  'use strict';
+  const CUR = window.CURSO, Sync = window.Sync, CFG = window.IMIBIC_CONFIG || {};
+  const $ = (s) => document.querySelector(s);
+  const SKEY = 'imibic.ponente.clave'; // sessionStorage: se borra al cerrar la pestaña
+  const COURSE_DAY = '2026-12-14';
+  let key = null;
+  let state = { server: [] };
+  let busy = false;
+
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+    return e;
+  }
+  const msg = (el, text, kind) => { el.className = 'msg ' + (kind || ''); el.textContent = text; };
+
+  /* ---------------- Hora y agenda ---------------- */
+  // ?hora=10:30 simula la hora (para ensayar)
+  const sim = new URLSearchParams(location.search).get('hora');
+  const simOffset = (() => {
+    if (!sim || !/^\d{1,2}:\d{2}$/.test(sim)) return 0;
+    const [hh, mm] = sim.split(':').map(Number), n = new Date(), t = new Date(n);
+    t.setHours(hh, mm, 0, 0); return t - n;
+  })();
+  const now = () => new Date(Date.now() + simOffset);
+  const toMin = (s) => { const [a, b] = s.split(':').map(Number); return a * 60 + b; };
+  const hhmm = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+
+  function agendaAt(d) {
+    const m = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    const idx = CUR.agenda.findIndex((a) => m >= toMin(a.start) && m < toMin(a.end));
+    const nextIdx = CUR.agenda.findIndex((a) => toMin(a.start) > m);
+    return { m, cur: idx >= 0 ? CUR.agenda[idx] : null, next: nextIdx >= 0 ? CUR.agenda[nextIdx] : null };
+  }
+  /** Bloque máximo que debería estar abierto según la agenda (0 = ninguno aún). */
+  function agendaBlock(d) {
+    const m = d.getHours() * 60 + d.getMinutes();
+    let max = 0;
+    for (const a of CUR.agenda) if (a.block != null && m >= toMin(a.start)) max = Math.max(max, a.block);
+    return max;
+  }
+
+  function paintClock() {
+    const d = now();
+    $('#clock').textContent = hhmm(d);
+    const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    $('#dayNote').textContent = (simOffset ? 'Hora simulada · ' : '') + (iso === COURSE_DAY ? 'Día del curso' : 'Ensayo (el curso es el 14/12/2026)');
+    const { m, cur, next } = agendaAt(d);
+    if (cur) {
+      const left = Math.ceil(toMin(cur.end) - m);
+      $('#agendaNow').textContent = 'Ahora: ' + cur.label + ' (' + cur.start + '–' + cur.end + ') · quedan ' + left + ' min';
+    } else {
+      $('#agendaNow').textContent = m < toMin('09:00') ? 'Antes del inicio (9:00).' : 'Curso terminado.';
+    }
+    $('#agendaNext').textContent = next ? 'Siguiente: ' + next.label + ' a las ' + next.start : '';
+    const ab = agendaBlock(d);
+    $('#syncAgenda').textContent = ab ? 'Desbloquear hasta el bloque ' + ab + ' (agenda)' : 'Agenda: aún no toca desbloquear';
+    $('#syncAgenda').disabled = !ab;
+    paintBlocks();
+  }
+
+  /* ---------------- Estado ---------------- */
+  function paintConn(s) {
+    const el = $('#conn');
+    el.dataset.mode = s.conn.mode;
+    el.querySelector('.txt').textContent = { demo: 'Modo demo', connecting: 'Conectando…', online: 'Conectado', reconnecting: 'Reconectando…', offline: 'Sin conexión' }[s.conn.mode] || '';
+    const when = s.updatedAt ? new Date(s.updatedAt) : null;
+    $('#stateInfo').textContent = 'Desbloqueados en el servidor: ' + (s.server.length ? s.server.join(', ') : 'ninguno (solo el bloque 0)') +
+      (when ? ' · cambio: ' + when.toLocaleTimeString('es-ES') : '') + (s.conn.mode === 'offline' ? ' · ⚠ sin conexión: usa los códigos de respaldo' : '');
+  }
+
+  function paintBlocks() {
+    const ab = agendaBlock(now());
+    const curAgenda = agendaAt(now()).cur;
+    const on = new Set(state.server);
+    $('#blist').replaceChildren(...CUR.blocks.map((b) => {
+      if (b.id === 0) {
+        return h('li', null, h('span', null, h('span', { class: 'time' }, b.start), ' 0 · ' + b.title), h('span', { class: 'state on' }, 'Siempre abierto'));
+      }
+      const isOn = on.has(b.id);
+      const btn = h('button', { type: 'button', class: isOn ? 'small' : 'small primary', 'aria-pressed': String(isOn), disabled: busy,
+        onclick: () => setUnlocked(isOn ? state.server.filter((x) => x !== b.id) : [...state.server, b.id], (isOn ? 'Bloqueado ' : 'Desbloqueado ') + b.id) },
+      isOn ? 'Bloquear' : 'Desbloquear');
+      const isNow = curAgenda && curAgenda.block === b.id;
+      return h('li', { class: isNow ? 'now' : null },
+        h('span', null, h('span', { class: 'time' }, b.start), ' ' + b.id + ' · ' + b.title + (isNow ? ' ← ahora' : (b.id <= ab && !isOn ? ' (la agenda dice que ya toca)' : ''))),
+        h('span', { class: 'row' }, h('span', { class: 'state ' + (isOn ? 'on' : 'off') }, isOn ? 'Abierto' : 'Bloqueado'), btn));
+    }));
+    ['#unlockAll', '#resetAll', '#syncAgenda'].forEach((s) => { if (busy) $(s).disabled = true; else if (s !== '#syncAgenda') $(s).disabled = false; });
+  }
+
+  async function setUnlocked(arr, label) {
+    if (busy) return;
+    busy = true; paintBlocks();
+    msg($('#actMsg'), 'Enviando…');
+    try {
+      await Sync.presenterSet(key, arr);
+      msg($('#actMsg'), '✓ ' + label + '. Los asistentes lo verán en ≤ ' + Math.round((CFG.POLL_MS || 5000) / 1000) + ' s.', 'okm');
+    } catch (e) {
+      msg($('#actMsg'), '✗ No se pudo cambiar (' + e.message + '). Si no hay red, dicta el código de respaldo.', 'err');
+      if (/clave/i.test(e.message)) logout();
+    } finally { busy = false; paintClock(); }
+  }
+
+  /* ---------------- Códigos ---------------- */
+  function paintCodes() {
+    const codes = CFG.CODES || {};
+    $('#codesWrap').replaceChildren(h('table', { class: 'codes' },
+      h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Bloque'), h('th', { scope: 'col' }, 'Hora'), h('th', { scope: 'col' }, 'Código'))),
+      h('tbody', null, CUR.blocks.filter((b) => b.id > 0).map((b) =>
+        h('tr', null, h('td', null, b.id + ' · ' + b.title), h('td', null, b.start), h('td', { class: 'c' }, codes[b.id] || '—'))))));
+  }
+
+  /* ---------------- Guion ---------------- */
+  function paintScript() {
+    const id = Number($('#scriptSel').value);
+    const b = CUR.blocks[id];
+    const sols = CUR.profiles.map((p) => {
+      const x = b.profiles[p.id];
+      const parts = [x.solution, x.trap ? 'Pregunta trampa: ' + x.trap + ' → ' + x.trapAnswer : null].filter(Boolean);
+      return parts.length ? h('li', null, h('strong', null, p.name + ': '), parts.join(' · ')) : null;
+    }).filter(Boolean);
+    $('#script').replaceChildren(
+      h('p', null, h('strong', null, 'Objetivo: '), b.goal),
+      h('p', null, h('strong', null, 'Proyectar: '), b.presenter.project),
+      h('ol', null, b.presenter.script.map((s) => h('li', null, s))),
+      h('p', { class: 'warn' }, h('strong', null, 'Plan B: '), b.presenter.planB),
+      sols.length ? h('details', null, h('summary', null, 'Soluciones por perfil'), h('div', { class: 'in' }, h('ul', null, sols))) : null);
+  }
+
+  /* ---------------- Acceso ---------------- */
+  function showPanel() {
+    $('#login').hidden = true; $('#panel').hidden = false;
+    paintCodes(); paintScript(); paintClock();
+    $('#main').focus();
+  }
+  function logout() {
+    key = null; sessionStorage.removeItem(SKEY);
+    $('#panel').hidden = true; $('#login').hidden = false;
+  }
+
+  async function login(k) {
+    const m = $('#loginMsg');
+    msg(m, 'Comprobando…');
+    try {
+      await Sync.presenterCheck(k);
+      key = k; sessionStorage.setItem(SKEY, k);
+      msg(m, '');
+      showPanel();
+    } catch (e) {
+      msg(m, '✗ ' + (e.name === 'AbortError' ? 'Sin respuesta del servidor. ¿Hay red?' : e.message), 'err');
+    }
+  }
+
+  /* ---------------- Arranque ---------------- */
+  if (Sync.isDemo) $('#loginHelp').textContent = 'Modo demo (sin backend): cualquier clave vale y el estado se guarda en este navegador. Abre la vista del asistente en otra pestaña para verlo.';
+  $('#scriptSel').replaceChildren(...CUR.blocks.map((b) => h('option', { value: b.id }, b.id + ' · ' + b.title)));
+  $('#scriptSel').addEventListener('change', paintScript);
+  $('#loginForm').addEventListener('submit', (e) => { e.preventDefault(); login($('#key').value); });
+  $('#logout').addEventListener('click', logout);
+  $('#unlockAll').addEventListener('click', () => setUnlocked(Sync.validBlocks, 'Todo desbloqueado'));
+  $('#resetAll').addEventListener('click', () => { if (confirm('¿Bloquear todos los bloques (excepto el 0)?')) setUnlocked([], 'Reiniciado: todo bloqueado'); });
+  $('#syncAgenda').addEventListener('click', () => {
+    const ab = agendaBlock(now());
+    setUnlocked([...new Set([...state.server, ...Sync.validBlocks.filter((x) => x <= ab)])], 'Desbloqueado hasta el bloque ' + ab);
+  });
+  $('#toggleCodes').addEventListener('click', (e) => {
+    const w = $('#codesWrap'); w.hidden = !w.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!w.hidden));
+    e.currentTarget.textContent = w.hidden ? 'Mostrar' : 'Ocultar';
+  });
+
+  Sync.subscribe((s) => {
+    state = s;
+    paintConn(s);
+    if (!$('#panel').hidden) paintBlocks();
+    // Sigue el guion del bloque más alto desbloqueado
+    const top = Math.max(0, ...s.server);
+    if ($('#scriptSel').dataset.auto !== 'off' && Number($('#scriptSel').value) !== top) { $('#scriptSel').value = String(top); if (!$('#panel').hidden) paintScript(); }
+  });
+  $('#scriptSel').addEventListener('focus', () => { $('#scriptSel').dataset.auto = 'off'; });
+  Sync.start();
+  setInterval(paintClock, 10000);
+
+  const saved = sessionStorage.getItem(SKEY);
+  if (saved) login(saved); else $('#key').focus();
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
+})();
