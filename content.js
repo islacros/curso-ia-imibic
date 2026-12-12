@@ -54,10 +54,17 @@ window.CURSO = (function () {
 <li><strong>Deja constancia</strong> de herramienta, versión y fecha si el resultado va a una publicación, un informe o una decisión.</li>
 </ol>
 <p><strong>Quitar el nombre no es anonimizar.</strong> Un dato seudonimizado sigue siendo dato personal (RGPD). Para datos reales, usa solo herramientas aprobadas por tu centro y consulta al Delegado de Protección de Datos.</p>
-<p><strong>Tu cuenta:</strong> en las versiones gratuitas o personales, revisa en ajustes si tus conversaciones se usan para entrenar modelos y desactívalo si puedes. Las opciones cambian con frecuencia: compruébalo en la propia herramienta.</p>`,
+<p><strong>Tu cuenta:</strong> en las versiones gratuitas o personales, revisa en ajustes si tus conversaciones se usan para entrenar modelos y desactívalo si puedes. Las opciones cambian con frecuencia: compruébalo en la propia herramienta.</p>
+<h4>Cuentas variadas: usa la que tengas</h4>
+<ul>
+<li><strong>Vale cualquier IA y cualquier plan</strong>: Claude, Gemini o ChatGPT, gratuita, de pago o de empresa. Todos los ejercicios obligatorios se hacen en un chat normal pegando el prompt y el material de ejemplo, y los prompts sirven igual en las tres.</li>
+<li>Las funciones que dependen del plan (proyectos, Gems o GPT personalizados, agentes, investigación profunda, subir archivos, ejecutar código, generar imágenes) aparecen solo como <strong>variante opcional</strong>. Si tu pantalla no coincide con la del ponente, no pasa nada.</li>
+<li>Si llegas al límite de mensajes de la versión gratuita, sigue en otra de las herramientas.</li>
+<li><strong>Cuentas de empresa o de equipo</strong> (las que compra un grupo o el centro): sigue las normas del grupo y del centro. Que sea de pago o corporativa no significa que puedas meter datos de pacientes, resultados no publicados ni documentos confidenciales; eso, solo en herramientas aprobadas expresamente para ello. Lo del grupo no se lleva a tu cuenta personal, y en los espacios compartidos piensa quién más lo ve.</li>
+</ul>`,
     steps: [
       'Elige tu perfil arriba (puedes cambiarlo cuando quieras).',
-      'Abre al menos una IA en otra pestaña e inicia sesión.',
+      'Abre al menos una IA en otra pestaña e inicia sesión (la que tengas: gratuita, de pago o de tu grupo).',
       'Haz el test «¿Lo pegarías?» de esta página.',
       'Busca los identificadores en el material de ejemplo de tu perfil (solución desplegable).',
       'Lanza el prompt de tu perfil: tu checklist personal antes de pegar nada.'
@@ -186,7 +193,7 @@ Si mencionas normativa (RGPD, LOPDGDD, Reglamento europeo de IA), no cites artí
       project: 'QR y URL de la plataforma. Después, el bloque 0 en pantalla.',
       script: [
         '9:00 Bienvenida. QR y URL proyectados. «Elegid perfil; es lo único que os pide».',
-        '9:03 Mano alzada: ¿quién usa IA cada semana? ¿Con cuenta personal o del centro?',
+        '9:03 Mano alzada: ¿quién usa IA cada semana? ¿Gratuita, de pago o de empresa/grupo? Mensaje: todo lo obligatorio funciona en un chat gratuito; lo de pago es opcional. Cuentas de empresa: normas del grupo/centro y nada de datos que no deban salir.',
         '9:05 Las 6 reglas (3 min). Insistir: quitar el nombre no es anonimizar.',
         '9:08 Test «¿Lo pegarías?»: leer 3 casos y votar a mano alzada.',
         '9:11 Demo relámpago: un prompt de tu perfil en pantalla.',
@@ -354,10 +361,10 @@ Criterios: no inventes normativa ni plazos oficiales; deja entre [CORCHETES] lo 
     explain: `
 <p>Convocatorias, guías, protocolos y artículos: la IA ahorra horas si le pides <strong>campos concretos con cita a la fuente</strong>, y te las hace perder si le pides «un resumen».</p>
 <h4>Chat general o trabajo con fuentes</h4>
-<p>En un chat general la IA mezcla tu documento con lo que «sabe». Las herramientas centradas en fuentes (NotebookLM, o proyectos con archivos en ChatGPT, Gemini o Claude) responden citando el documento y permiten limitar la búsqueda web. Comprueba qué ofrece tu plan.</p>
+<p>En un chat general la IA mezcla tu documento con lo que «sabe». Las herramientas centradas en fuentes (NotebookLM, o proyectos con archivos en ChatGPT, Gemini o Claude) responden citando el documento y permiten limitar la búsqueda web. <strong>Hoy basta con un chat normal</strong>: el material va pegado dentro del prompt. Adjuntar archivos, NotebookLM o los proyectos son una variante opcional según tu plan: si los tienes, repite el ejercicio con el mismo material y compara.</p>
 <h4>Técnica en 5 pasos</h4>
 <ol>
-<li>Delimita el documento (entre comillas o como archivo adjunto).</li>
+<li>Delimita el documento (pegado entre comillas triples; adjuntarlo como archivo es opcional).</li>
 <li>Pide una tabla con campos concretos.</li>
 <li>Exige la sección o página de cada dato.</li>
 <li>Obliga a escribir «no consta» cuando el dato no esté.</li>
@@ -554,7 +561,7 @@ CONVOCATORIA:
     presenter: {
       project: 'Las 5 técnicas; después, una pregunta trampa en directo en dos IA distintas.',
       script: [
-        '9:45 Desbloquear. Explicación: chat general frente a fuentes; 5 técnicas (5 min).',
+        '9:45 Desbloquear. Explicación: chat general frente a fuentes (adjuntar archivos o NotebookLM, opcional); 5 técnicas (5 min).',
         '9:50 Demo: misma pregunta trampa en dos herramientas (3 min).',
         '9:53 Ejercicio por perfil con material de ejemplo: 15 min.',
         '10:08 Ronda: ¿quién pilló una invención? ¿Qué campo falló más?',
@@ -582,7 +589,7 @@ CONVOCATORIA:
 <li>Supuestos del análisis, cómo comprobarlos y alternativa si no se cumplen.</li>
 <li>Reproducibilidad: semilla, versiones de paquetes (<code>sessionInfo()</code>) y script guardado.</li>
 </ul>
-<p><strong>Si tu herramienta ejecuta código</strong> (análisis de datos en ChatGPT, Gemini o Claude), pídele que lo ejecute con datos sintéticos y que te entregue el script para correrlo en tu equipo. Nunca subas datos reales identificables a una cuenta no corporativa. Desconfía de cualquier p-valor que no venga de código ejecutado.</p>
+<p><strong>No hace falta que la IA ejecute código.</strong> El ejercicio se hace en cualquier chat: la IA lee la tabla pegada, lista los problemas y te da el código para ejecutarlo en tu equipo o guardarlo. <em>Variante opcional</em>: si tu plan ejecuta código o admite archivos (análisis de datos en ChatGPT, Gemini o Claude), pídele que lo ejecute con los datos sintéticos y que te entregue el script. Nunca subas datos reales identificables a una cuenta no corporativa. Desconfía de cualquier p-valor que no venga de código ejecutado.</p>
 <h4>SPSS, R y Python</h4>
 <p>Para traducir entre lenguajes, pide también las diferencias de valores por defecto: tipo de suma de cuadrados, corrección de Welch, tratamiento de perdidos.</p>
 <h4>Figuras y diagramas</h4>
@@ -590,7 +597,7 @@ CONVOCATORIA:
     steps: [
       'Mira los datos ficticios de tu perfil: tienen errores a propósito.',
       'Copia el prompt con el material y lánzalo.',
-      'Si puedes, ejecuta el código (en tu equipo o en la propia IA).',
+      'Opcional: ejecuta el código en tu equipo o, si tu plan lo permite, en la propia IA. Si no, pide en el mismo chat: «Sin ejecutar nada, revisa la tabla fila a fila y lista valores imposibles, perdidos y duplicados».',
       '¿Ha detectado los valores imposibles? ¿Ha explicado los supuestos?',
       'Puesta en común: ¿qué error de los datos se le escapó a la IA?'
     ],
@@ -628,7 +635,7 @@ Tarea:
 4. Figura con ggplot2 lista para publicación: puntos individuales + media ± DE, eje Y con unidades.
 5. Al final: set.seed() si aplica y sessionInfo().
 
-Criterios: no inventes resultados. Si no puedes ejecutar el código, dilo y no me des valores p.
+Criterios: no inventes resultados. Si no puedes ejecutar el código, dilo y no me des valores p. Antes del código, lista los problemas que veas leyendo directamente la tabla.
 
 DATOS:
 """
@@ -662,7 +669,7 @@ Tarea:
 4. Tabla 1 descriptiva por grupo y un gráfico de cambio individual (antes–después).
 5. Cómo tratar los perdidos y qué implicaciones tiene cada opción.
 
-Criterios: no des resultados que no procedan de ejecutar el código. Señala que n es demasiado pequeño para conclusiones.
+Criterios: no des resultados que no procedan de ejecutar el código. Señala que n es demasiado pequeño para conclusiones. Antes del código, lista los problemas que veas leyendo directamente la tabla.
 
 DATOS:
 """
@@ -693,7 +700,7 @@ Tarea:
 3. Un gráfico para una diapositiva: demora media por mes con línea de tendencia, títulos y ejes en español.
 4. Tres mensajes para la sesión, separando lo que muestran los datos de las hipótesis (por ejemplo, estacionalidad).
 
-Criterios: si no puedes ejecutar el código, no me des cifras calculadas. No inventes causas: márcalas como hipótesis.
+Criterios: si no puedes ejecutar el código, no me des cifras calculadas. No inventes causas: márcalas como hipótesis. Antes del código, lista los problemas que veas leyendo directamente la tabla.
 
 DATOS:
 """
@@ -766,7 +773,7 @@ DATOS:
       'Figuras sin script: imposibles de reproducir.'
     ],
     checklist: [
-      'El código se ejecuta sin errores en mi entorno',
+      'Tengo el código guardado (y, si he podido, lo he ejecutado sin errores)',
       'Detectó los valores imposibles del ejemplo',
       'Sé qué supuestos tiene el análisis y cómo comprobarlos',
       'Guardo script, versiones de paquetes y semilla',
@@ -776,11 +783,11 @@ DATOS:
       project: 'Datos del perfil más numeroso y su código en ejecución (si la IA ejecuta código, en pantalla).',
       script: [
         '10:20 Desbloquear. Explicación (4 min): estructura, no datos; QC; supuestos; reproducibilidad.',
-        '10:24 Ejercicio: 12 min. Pista: «los datos tienen trampas».',
+        '10:24 Ejercicio: 12 min. Pista: «los datos tienen trampas». No hace falta que la IA ejecute código: basta con que liste los problemas.',
         '10:36 Ronda: ¿qué errores detectó la IA y cuáles no?',
         '10:42 Anunciar descanso. Desbloquear el bloque 4 al volver (11:00).'
       ],
-      planB: 'Sin R/Python instalado: que pidan fórmulas de hoja de cálculo o que la IA ejecute el código. Sin red: revisar los datos a mano buscando los errores sembrados.'
+      planB: 'Sin R/Python instalado: que pidan fórmulas de hoja de cálculo o que la IA revise la tabla y liste los problemas sin ejecutar nada (ejecutar en la propia IA, solo si su plan lo permite). Sin red: revisar los datos a mano buscando los errores sembrados.'
     }
   };
 
@@ -976,7 +983,7 @@ NOTAS:
   /* ================================================================== */
   /* BLOQUE 5 · AGENTES Y ASISTENTES PERSONALIZADOS                     */
   /* ================================================================== */
-  const ASISTENTE = (uso) => `Ayúdame a diseñar un asistente personalizado (para usar como Gem de Gemini, GPT personalizado o Proyecto con instrucciones en ChatGPT o Claude).
+  const ASISTENTE = (uso) => `Ayúdame a diseñar un asistente personalizado que pueda usar pegando sus instrucciones al inicio de cualquier chat (y, si mi plan lo permite, guardarlo como Gem de Gemini, GPT personalizado o Proyecto en ChatGPT o Claude).
 
 ${uso}
 
@@ -991,7 +998,7 @@ Defínelo en estas secciones:
 
 Después:
 - Escribe las INSTRUCCIONES completas, en segunda persona, listas para pegar (máximo 3.000 caracteres).
-- Propón 3 casos de prueba, uno de ellos que el asistente debería rechazar.`;
+- Propón 3 casos de prueba que pueda lanzar en un chat normal pegando las instrucciones y un texto de ejemplo ficticio breve (incluye ese texto), uno de ellos que el asistente debería rechazar.`;
 
   const b5 = {
     id: 5, start: '11:30', end: '11:50', minutes: 8,
@@ -999,6 +1006,7 @@ Después:
     goal: 'Diseñar un asistente con contexto y límites: qué hace solo, qué te pide aprobar y qué no toca nunca.',
     explain: `
 <p>En 2026 ya no hablamos solo de «un chatbot que responde», sino de <strong>entornos de trabajo</strong>: proyectos o espacios con instrucciones y documentos persistentes, asistentes personalizados (Gems, GPT personalizados, Proyectos), tareas programadas y agentes que navegan, ejecutan código o completan varios pasos. La disponibilidad cambia por país y por plan: compruébala en tu cuenta.</p>
+<p><strong>No necesitas un plan concreto.</strong> Un asistente es, ante todo, un buen bloque de instrucciones: pégalo al inicio de un chat nuevo y funciona en cualquier cuenta gratuita. Guardarlo como Gem, GPT o Proyecto, programar tareas o dejar que un agente actúe es la variante opcional para quien tenga esas funciones.</p>
 <h4>Un buen asistente tiene</h4>
 <ul>
 <li><strong>Instrucciones</strong>: rol, objetivo y formato de salida.</li>
@@ -1016,15 +1024,15 @@ Después:
     steps: [
       'Copia el prompt de tu perfil y lánzalo.',
       'Ajusta las instrucciones resultantes a tu caso real (sin datos sensibles).',
-      'Si tu herramienta lo permite, créalo como Gem, GPT o Proyecto.',
-      'Pruébalo con los 3 casos, incluido el que debe rechazar.',
+      'Abre un chat nuevo y pega las instrucciones como primer mensaje. Opcional: si tu plan lo permite, guárdalo como Gem, GPT o Proyecto.',
+      'Pruébalo con los 3 casos, incluido el que debe rechazar. Si un caso necesita web o documentos y tu cuenta no lo permite, pega tú el texto (por ejemplo, el material del bloque 2).',
       'Puesta en común: ¿qué límite te parece imprescindible?'
     ],
     profiles: {
       basica: {
         task: 'Un vigía de literatura y revisor de protocolos para tu línea de investigación.',
-        prompt: ASISTENTE(`Uso: soy investigador/a en investigación básica. Quiero un asistente que (a) cada semana me resuma artículos nuevos sobre [MI TEMA, p. ej. «metabolismo lipídico en hepatocarcinoma»] y (b) revise borradores de protocolos buscando controles que faltan y pasos ambiguos.
-Requisitos: cada artículo con DOI o PMID comprobable y una frase sobre por qué me interesa; si no encuentra el DOI, que lo diga. Nunca debe recibir datos no publicados ni bajo confidencialidad.`),
+        prompt: ASISTENTE(`Uso: soy investigador/a en investigación básica. Quiero un asistente que (a) cuando se lo pida (por ejemplo, cada lunes) me resuma artículos nuevos sobre [MI TEMA, p. ej. «metabolismo lipídico en hepatocarcinoma»] y (b) revise borradores de protocolos buscando controles que faltan y pasos ambiguos.
+Requisitos: cada artículo con DOI o PMID comprobable y una frase sobre por qué me interesa; si no encuentra el DOI, que lo diga. Si no puede buscar en la web, que me lo diga y trabaje solo con los resúmenes que yo le pegue. Nunca debe recibir datos no publicados ni bajo confidencialidad.`),
         extra: 'Pide que añada un apartado «preprints» separado de los artículos revisados por pares, indicando siempre que no están revisados.'
       },
       clinica: {
@@ -1035,22 +1043,22 @@ Requisitos: tabla de incoherencias con documento y sección; nunca debe recibir 
       },
       medicina: {
         task: 'Un asistente de actualización clínica y preparación de sesiones.',
-        prompt: ASISTENTE(`Uso: soy médico/a de [MI ESPECIALIDAD]. Quiero un asistente que me ayude a (a) resumir guías y documentos de consenso nuevos que yo le adjunte, con algoritmo y niveles de evidencia, y (b) preparar sesiones clínicas con casos ficticios.
-Requisitos: trabajar SOLO con los documentos que adjunte; citar página o apartado; marcar dosis y recomendaciones como «verificar en la guía»; no responder nunca a preguntas sobre pacientes reales concretos ni proponer diagnósticos individuales.`),
+        prompt: ASISTENTE(`Uso: soy médico/a de [MI ESPECIALIDAD]. Quiero un asistente que me ayude a (a) resumir guías y documentos de consenso nuevos que yo le pegue o adjunte, con algoritmo y niveles de evidencia, y (b) preparar sesiones clínicas con casos ficticios.
+Requisitos: trabajar SOLO con los textos que le pegue o adjunte; citar página o apartado; marcar dosis y recomendaciones como «verificar en la guía»; no responder nunca a preguntas sobre pacientes reales concretos ni proponer diagnósticos individuales.`),
         extra: 'Pide un prompt para que el asistente genere 5 preguntas tipo MIR/test con explicación a partir de cada guía que le adjuntes.'
       },
       enfermeria: {
         task: 'Un asistente de educación sanitaria basado en los protocolos de tu unidad.',
-        prompt: ASISTENTE(`Uso: soy enfermero/a de [MI UNIDAD]. Quiero un asistente que genere material de educación sanitaria (hojas informativas, guiones de educación al alta, preguntas de repaso) a partir SOLO de los protocolos aprobados de mi unidad que le adjunte.
+        prompt: ASISTENTE(`Uso: soy enfermero/a de [MI UNIDAD]. Quiero un asistente que genere material de educación sanitaria (hojas informativas, guiones de educación al alta, preguntas de repaso) a partir SOLO de los protocolos aprobados de mi unidad que le pegue o adjunte.
 Requisitos: lenguaje llano; indicar de qué protocolo y apartado sale cada recomendación; no añadir recomendaciones propias ni dosis; recordar siempre que el material debe validarlo el equipo antes de entregarlo; nunca recibir datos de pacientes.`),
         extra: 'Pide que el asistente prepare también la versión de cada hoja para personas con baja alfabetización, con pictogramas sugeridos.'
       },
       admin: {
         task: 'Un vigía de convocatorias de financiación para el instituto (versión actualizada del Gem del curso anterior).',
-        prompt: ASISTENTE(`Uso: trabajo en la unidad de gestión de un instituto de investigación biomédica (IMIBIC, Córdoba). Quiero un asistente que cada semana busque convocatorias abiertas o de próxima apertura alineadas con nuestras áreas: enfermedades crónicas e inflamatorias, cáncer, enfermedades infecciosas e inmunológicas, nuevas terapias y salud digital, y áreas transversales (talento, innovación, transferencia, formación).
+        prompt: ASISTENTE(`Uso: trabajo en la unidad de gestión de un instituto de investigación biomédica (IMIBIC, Córdoba). Quiero un asistente que lanzaré cada semana (pegando sus instrucciones en un chat con búsqueda web o, si mi plan lo permite, como tarea programada) para buscar convocatorias abiertas o de próxima apertura alineadas con nuestras áreas: enfermedades crónicas e inflamatorias, cáncer, enfermedades infecciosas e inmunológicas, nuevas terapias y salud digital, y áreas transversales (talento, innovación, transferencia, formación).
 Fuentes por prioridad: 1) Horizonte Europa (clúster Salud), IHI, EIT Health, ISCIII, CDTI, AEI; 2) BOE, Plataforma de Contratación del Sector Público, MSCA, fundaciones (por ejemplo, «la Caixa», AECC); 3) Junta de Andalucía y entidades locales.
 Salida: tabla «Título | Organismo | Tipo | Importe (€) | Cofinanciación | Ámbito | Plazo (dd/mm/aaaa) | URL oficial | Encaje (1 línea) | Requisitos clave (3)». Sección «ALERTAS» al inicio si algún plazo vence en 7 días; marcar (NUEVO) lo publicado en 30 días; «No especificado» si falta un dato; si no hay novedades, decirlo.
-Requisitos: enlazar siempre la fuente oficial y no dar por buena una convocatoria sin enlace; nunca enviar correos ni presentar nada por su cuenta.`),
+Requisitos: enlazar siempre la fuente oficial y no dar por buena una convocatoria sin enlace; si no puede buscar en la web, decirlo y trabajar solo con el texto de convocatorias que yo le pegue; nunca enviar correos ni presentar nada por su cuenta.`),
         extra: 'Pide que el asistente prepare además, para cada convocatoria de la tabla, un borrador de correo a los grupos interesados que tú revisas y envías.'
       }
     },
@@ -1069,15 +1077,47 @@ Requisitos: enlazar siempre la fuente oficial y no dar por buena una convocatori
       'Probado con 3 casos, incluido uno que debe rechazar'
     ],
     presenter: {
-      project: 'Demo guiada: crear un asistente (Gem, GPT o Proyecto) con las instrucciones del perfil de administración.',
+      project: 'Demo guiada con el perfil de administración: primero, las instrucciones pegadas en un chat normal (vale con cualquier cuenta); después, opcional, guardarlo como Gem, GPT o Proyecto.',
       script: [
-        '11:30 Desbloquear. Explicación: de chatbot a entorno de trabajo; riesgos (4 min).',
-        '11:34 Demo guiada: crear el vigía de convocatorias en directo (4 min).',
+        '11:30 Desbloquear. Explicación: de chatbot a entorno de trabajo; riesgos (4 min). Recalcar: no hace falta plan de pago.',
+        '11:34 Demo guiada: el vigía de convocatorias pegado en un chat normal y, si da tiempo, cómo se guardaría como Gem, GPT o Proyecto (4 min).',
         '11:38 Diseño de su asistente: 8 min.',
         '11:46 Puesta en común: un límite imprescindible por perfil.',
         '11:49 Desbloquear el cierre.'
       ],
-      planB: 'Si su plan no permite crear asistentes, que guarden las instrucciones y las peguen al inicio de cada conversación (o en las instrucciones personalizadas).'
+      planB: 'La vía por defecto ya funciona sin crear asistentes: guardar las instrucciones y pegarlas al inicio de cada conversación (o en las instrucciones personalizadas). Si la herramienta no busca en la web, que prueben pegando el texto de la convocatoria del bloque 2.'
+    },
+    // Apartado opcional, igual para todos los perfiles. Solo si sobra tiempo al final del bloque 5 o en el cierre.
+    bonus: {
+      label: 'Extra · si nos da tiempo',
+      title: 'Agentes personales proactivos: de responder a hacer',
+      read: '3–4 min de lectura',
+      asOf: '12/12/2026',
+      html: `
+<p>El siguiente paso tras los asistentes: agentes que <strong>no esperan a que les preguntes</strong>. Tienen su propio ordenador en la nube, memoria entre sesiones y conexión a tu correo, calendario y apps; trabajan en segundo plano y te avisan por iniciativa propia. Bien diseñados, <strong>piden tu aprobación antes de enviar, pagar o borrar</strong>.</p>
+<h4>Dónde está cada uno (a 12/12/2026)</h4>
+<ul>
+<li><strong>Muse</strong> (Meta): disponible en España desde el 7/12/2026. Gratuito, con planes de pago.</li>
+<li><strong>Dots</strong> (OpenAI, dentro de ChatGPT): llega a España desde el 2/12/2026 en Plus, Pro y Business, de forma gradual.</li>
+<li><strong>Claude Duet</strong> (Anthropic): agente proactivo de trabajo, ya sin lista de espera en más de 150 países, pero <strong>todavía no disponible en el EEE ni en España</strong> y sin fecha anunciada.</li>
+<li><strong>Google</strong> prepara lo suyo con Gemini.</li>
+</ul>
+<p class="muted">Esto cambia cada semana: compruébalo en tu cuenta y en tu plan antes de contar con ello.</p>
+<h4>Usos prudentes en un instituto biomédico</h4>
+<ul>
+<li>Resumen matinal de correo y agenda.</li>
+<li>Vigilancia de convocatorias (el vigía de este bloque, pero trabajando solo).</li>
+<li>Seguimiento de tareas y preparación de borradores que tú revisas y envías.</li>
+<li><strong>Nunca</strong> datos de pacientes ni documentos sensibles sin la aprobación del centro y del Delegado de Protección de Datos.</li>
+</ul>
+<h4>Riesgos</h4>
+<ul>
+<li><strong>Permisos amplios</strong>: acceso a todo tu correo o a unidades compartidas. Concede el mínimo.</li>
+<li><strong>Inyección de instrucciones</strong>: un correo o una web pueden esconder órdenes para el agente.</li>
+<li><strong>Errores actuando en tu nombre</strong>: un envío o un borrado equivocado lo has hecho «tú».</li>
+</ul>
+<p class="ask"><strong>Para la sala:</strong> ¿Qué tarea repetitiva delegarías mañana si el agente te pidiera permiso antes de actuar?</p>`,
+      presenterNote: 'Solo si sobra tiempo (≈ 1 min) tras la puesta en común del bloque 5 o en el cierre; si no, sáltalo sin decir nada. Dile a la sala que abra «Extra · si nos da tiempo» al final del bloque 5. Idea clave: de responder a hacer, siempre con aprobación antes de enviar, pagar o borrar. Disponibilidad: Muse sí en España; Dots llegando gradualmente en Plus/Pro/Business; Claude Duet todavía no en el EEE. Cierra con la pregunta: «¿Qué tarea repetitiva delegarías mañana si el agente te pidiera permiso antes de actuar?». Si alguien responde, una o dos respuestas como mucho.'
     }
   };
 
@@ -1119,11 +1159,11 @@ Dónde se ha usado el resultado: ______________________</pre>`,
       'Responde a la encuesta de salida si el ponente la ha compartido.'
     ],
     profiles: {
-      basica: { task: 'Tu plan de 7 días en el laboratorio.', prompt: PLAN7('investigador/a en investigación básica en un instituto de investigación biomédica', 'revisar protocolos, diseñar experimentos y controles, analizar datos en R o Python, preparar figuras, vigilar literatura y redactar artículos.'), extra: 'Crea el asistente del bloque 5 y úsalo una semana antes de decidir si te compensa.' },
+      basica: { task: 'Tu plan de 7 días en el laboratorio.', prompt: PLAN7('investigador/a en investigación básica en un instituto de investigación biomédica', 'revisar protocolos, diseñar experimentos y controles, analizar datos en R o Python, preparar figuras, vigilar literatura y redactar artículos.'), extra: 'Usa una semana el asistente del bloque 5 (pegando sus instrucciones al empezar cada chat, o guardado como Gem, GPT o Proyecto si tu plan lo permite) antes de decidir si te compensa.' },
       clinica: { task: 'Tu plan de 7 días en investigación clínica.', prompt: PLAN7('investigador/a clínico/a en un hospital universitario', 'preparar protocolos y documentación del CEIm, extraer criterios, depurar bases de datos, análisis estadístico, responder a revisores y preparar convocatorias.'), extra: 'Prepara una plantilla de prompt para depurar bases de datos con datos sintéticos que tu equipo pueda reutilizar.' },
       medicina: { task: 'Tu plan de 7 días en la práctica asistencial.', prompt: PLAN7('médico/a en un hospital público', 'preparar sesiones clínicas, resumir guías, redactar información para pacientes, docencia a residentes e indicadores del servicio.'), extra: 'Elige una guía publicada de tu especialidad y prepara con ella tu próxima sesión usando el prompt del bloque 2.' },
       enfermeria: { task: 'Tu plan de 7 días en enfermería.', prompt: PLAN7('enfermero/a en un hospital público', 'planes de educación al alta, material para pacientes y familias, revisión de protocolos de cuidados, formación de personal nuevo e indicadores de seguridad del paciente.'), extra: 'Escoge un protocolo aprobado de tu unidad y genera con él una hoja para familias; pásala por el equipo antes de usarla.' },
-      admin: { task: 'Tu plan de 7 días en gestión.', prompt: PLAN7('profesional de administración y gestión en un instituto de investigación biomédica', 'analizar convocatorias, seguimiento de solicitudes y justificaciones, actas y correos, hojas de cálculo y comunicación interna.'), extra: 'Monta el vigía de convocatorias del bloque 5 y compara su primera tabla con la que harías a mano.' }
+      admin: { task: 'Tu plan de 7 días en gestión.', prompt: PLAN7('profesional de administración y gestión en un instituto de investigación biomédica', 'analizar convocatorias, seguimiento de solicitudes y justificaciones, actas y correos, hojas de cálculo y comunicación interna.'), extra: 'Lanza el vigía de convocatorias del bloque 5 (en un chat con búsqueda web, o como tarea programada si tu plan lo permite) y compara su primera tabla con la que harías a mano.' }
     },
     errors: [
       'Querer cambiarlo todo a la vez: elige una sola tarea.',
@@ -1142,7 +1182,8 @@ Dónde se ha usado el resultado: ______________________</pre>`,
         '11:50 Desbloquear el cierre: biblioteca de prompts.',
         '11:52 Checklist ético-legal (2 min).',
         '11:54 «Una cosa que haré mañana»: que la escriban; 3 voluntarios la leen.',
-        '11:58 Encuesta de salida y despedida.'
+        '11:58 Encuesta de salida y despedida.',
+        'Opcional, solo si sobra tiempo: «Extra · si nos da tiempo» del bloque 5 (agentes proactivos, 1 min; nota en el guion del bloque 5). Si no hay tiempo, se salta.'
       ],
       planB: 'Si falla la red: dictar el código del cierre. La biblioteca se descarga como .txt y se puede compartir después por correo.'
     }

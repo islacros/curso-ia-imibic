@@ -43,14 +43,19 @@
   function setConn(mode) { conn.mode = mode; }
 
   /* ---------- Supabase ---------- */
-  async function fetchJSON(path, opts = {}, timeoutMs = 6000) {
+  // Margen de 12 s: con wifi muy mala (≈2,5 s por viaje) la primera consulta necesita
+  // conexión TLS + petición y con 6 s se abortaba (medido en la simulación de aula).
+  // keyInUrl: la clave pública va como ?apikey= y la petición es «simple» (sin cabeceras
+  // propias) → el navegador no hace preflight CORS (OPTIONS) y se ahorra un viaje de red.
+  async function fetchJSON(path, opts = {}, timeoutMs = 12000, keyInUrl = false) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
-      const r = await fetch(URL_BASE + path, {
+      const url = URL_BASE + path + (keyInUrl ? (path.includes('?') ? '&' : '?') + 'apikey=' + encodeURIComponent(KEY) : '');
+      const r = await fetch(url, {
         cache: 'no-store',
         ...opts,
-        headers: { apikey: KEY, Accept: 'application/json', ...(opts.headers || {}) },
+        headers: { ...(keyInUrl ? {} : { apikey: KEY }), Accept: 'application/json', ...(opts.headers || {}) },
         signal: ctrl.signal
       });
       const txt = await r.text();
@@ -67,7 +72,7 @@
     if (document.hidden) return; // se reanuda en visibilitychange
     inflight = true;
     try {
-      const rows = await fetchJSON('/rest/v1/course_state?id=eq.1&select=unlocked,updated_at');
+      const rows = await fetchJSON('/rest/v1/course_state?id=eq.1&select=unlocked,updated_at', {}, 12000, true);
       if (!rows || !rows[0]) throw new Error('Tabla sin fila de estado');
       applyServer(rows[0]);
       conn.failures = 0; conn.lastOk = Date.now(); setConn('online');

@@ -131,6 +131,7 @@
       h('p', null, h('strong', null, 'Proyectar: '), b.presenter.project),
       h('ol', null, b.presenter.script.map((s) => h('li', null, s))),
       h('p', { class: 'warn' }, h('strong', null, 'Plan B: '), b.presenter.planB),
+      b.bonus ? h('p', { class: 'bonus-note' }, h('strong', null, b.bonus.label + ' (opcional, 1 min): '), b.bonus.presenterNote) : null,
       sols.length ? h('details', null, h('summary', null, 'Soluciones por perfil'), h('div', { class: 'in' }, h('ul', null, sols))) : null);
   }
 

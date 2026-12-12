@@ -3,7 +3,7 @@
  * ║  CONFIGURACIÓN DE LA PLATAFORMA — ÚNICO ARCHIVO QUE HAY QUE EDITAR ║
  * ╚══════════════════════════════════════════════════════════════════╝
  *
- * DEMO: false  → sin backend. El estado de desbloqueo vive en localStorage
+ * DEMO: true  → sin backend. El estado de desbloqueo vive en localStorage
  *               de este navegador (útil para ensayar: abre index.html y
  *               presentador.html en dos pestañas). Cualquier clave vale.
  * DEMO: false → usa Supabase (rellena SUPABASE_URL y SUPABASE_KEY).

@@ -247,6 +247,13 @@
     return out;
   }
 
+  /** Apartado opcional plegado, igual para todos los perfiles. */
+  function bonusEl(x) {
+    return h('details', { class: 'bonus' },
+      h('summary', null, h('span', { class: 'badge extra' }, x.label), ' ' + x.title + ' · ' + x.read),
+      h('div', { class: 'in' }, h('p', { class: 'muted' }, 'Opcional. Información comprobada a ' + x.asOf + '.'), h('div', { html: x.html })));
+  }
+
   /* ---------------- Bloques ---------------- */
   function lockedBlock(b) {
     const inp = h('input', { type: 'text', class: 'code', id: 'code' + b.id, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go' });
@@ -281,6 +288,7 @@
     if (b.id === 6) kids.push(...closingExtras());
     kids.push(det('Errores típicos', false, h('ul', null, b.errors.map((e) => h('li', null, e)))));
     kids.push(h('h3', null, 'Checklist de verificación'), checklistEl(b));
+    if (b.bonus) kids.push(bonusEl(b.bonus));
     kids.push(h('p', { class: 'safety' }, '⚠ Nada de datos identificables de pacientes ni documentos sensibles. Verifica cifras, citas y referencias antes de usar el resultado.'));
     return h('section', { class: 'card block', id: 'b' + b.id, 'aria-labelledby': 'h' + b.id }, kids);
   }

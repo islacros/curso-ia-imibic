@@ -73,6 +73,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .bhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
 .badge{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
 .badge.lock{background:var(--warn);color:var(--warn-ink)}
+.badge.extra{background:var(--warn);color:var(--warn-ink);margin-right:6px}
+details.bonus{border-style:dashed;margin-top:18px}
+details.bonus>summary{font-weight:600;flex-wrap:wrap;gap:4px}
+.ask{background:var(--acc2);border-radius:10px;padding:10px 14px}
+.bonus-note{border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
 .time{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
 .goal{font-size:1.05rem;margin:4px 0 8px}
 .warn{background:var(--warn);color:var(--warn-ink);border-radius:10px;padding:10px 14px}

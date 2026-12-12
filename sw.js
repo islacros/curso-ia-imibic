@@ -4,7 +4,7 @@
  * Las llamadas a Supabase (otro origen) NO pasan por aquí: siempre van a la red.
  * Al publicar cambios, sube VERSION para forzar la renovación.
  */
-const VERSION = 'imibic-aula-v1';
+const VERSION = 'imibic-aula-v4';
 const ASSETS = [
   './', 'index.html', 'presentador.html', 'styles.css', 'config.js', 'sync.js',
   'content.js', 'app.js', 'presenter.js', 'manifest.webmanifest', 'icon.svg'
@@ -21,7 +21,9 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
     await Promise.all(ASSETS.map(async (u) => {
-      const res = await fetch(new Request(u, { cache: 'reload' }));
+      // 'no-cache': revalida con ETag (304, ~0,4 KB) en vez de volver a descargar lo que la
+      // página acaba de bajar; si el archivo cambió, llega la versión nueva.
+      const res = await fetch(new Request(u, { cache: 'no-cache' }));
       if (!res.ok) throw new Error('No se pudo precargar ' + u);
       await cache.put(u, await clean(res));
     }));
