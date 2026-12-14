@@ -132,7 +132,57 @@
       h('ol', null, b.presenter.script.map((s) => h('li', null, s))),
       h('p', { class: 'warn' }, h('strong', null, 'Plan B: '), b.presenter.planB),
       b.bonus ? h('p', { class: 'bonus-note' }, h('strong', null, b.bonus.label + ' (opcional, 1 min): '), b.bonus.presenterNote) : null,
-      sols.length ? h('details', null, h('summary', null, 'Soluciones por perfil'), h('div', { class: 'in' }, h('ul', null, sols))) : null);
+      sols.length ? h('details', null, h('summary', null, 'Soluciones por perfil'), h('div', { class: 'in' }, h('ul', null, sols))) : null);    paintDemo();
+  }
+
+  /* ---------------- Demo en vivo ---------------- */
+  const DEMOS = window.DEMOS || {};
+  let demoBlock = null;
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* sigue con el plan B */ }
+    const ta = h('textarea', { 'aria-hidden': 'true' });
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; // CSSOM: lo permite la CSP
+    ta.value = text; document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove(); return ok;
+  }
+  function demoText(src, prof) {
+    if (src == null) return null;
+    let t = src;
+    if (typeof src === 'object') {
+      if (src.from === 'iterate') t = (prof.iterate || [])[src.i || 0];
+      else t = prof[src.from];
+    }
+    if (typeof t !== 'string' || !t) return null;
+    return t.includes('{{MATERIAL}}') ? t.replace('{{MATERIAL}}', prof.material || CUR.HUECO) : t;
+  }
+  function paintDemo() {
+    const id = Number($('#scriptSel').value), d = DEMOS[id], b = CUR.blocks[id], sel = $('#demoProf');
+    if (!d) { sel.parentNode.hidden = true; $('#demo').replaceChildren(h('p', { class: 'muted' }, 'Este bloque no tiene demo en vivo.')); return; }
+    sel.parentNode.hidden = false;
+    if (demoBlock !== id) { demoBlock = id; sel.value = b.profiles[d.profile] ? d.profile : CUR.profiles[0].id; }
+    const pname = (CUR.profiles.find((p) => p.id === sel.value) || {}).name || '';
+    const prof = b.profiles[sel.value] || {};
+    $('#demo').replaceChildren(
+      h('p', null, h('strong', null, d.when + ' · '), d.intro),
+      h('p', { class: 'muted' }, 'Perfil: ' + pname + (prof.task ? ' — ' + prof.task : '')),
+      ...d.steps.map((s) => {
+        const text = demoText(s.prompt, prof);
+        const look = demoText(s.look, prof);
+        const btn = text ? h('button', { type: 'button', class: 'small primary', onclick: async (e) => {
+          const el = e.currentTarget; const ok = await copyText(text);
+          el.textContent = ok ? 'Copiado ✓' : 'No se pudo copiar: selecciónalo a mano';
+          setTimeout(() => { el.textContent = 'Copiar prompt'; }, 2000);
+        } }, 'Copiar prompt') : null;
+        return h('div', { class: 'demo-step' },
+          h('h3', null, s.label),
+          s.say ? h('p', null, h('strong', null, 'Di: '), s.say) : null,
+          text ? h('pre', { class: 'prompt' + (s.prompt && s.prompt.from === 'bad' ? ' bad' : '') }, text) : null,
+          btn,
+          look ? h('p', { class: 'warn' }, h('strong', null, 'Qué señalar: '), look) : null);
+      }));
   }
 
   /* ---------------- Acceso ---------------- */
@@ -163,6 +213,8 @@
   if (Sync.isDemo) $('#loginHelp').textContent = 'Modo demo (sin backend): cualquier clave vale y el estado se guarda en este navegador. Abre la vista del asistente en otra pestaña para verlo.';
   $('#scriptSel').replaceChildren(...CUR.blocks.map((b) => h('option', { value: b.id }, b.id + ' · ' + b.title)));
   $('#scriptSel').addEventListener('change', paintScript);
+  $('#demoProf').replaceChildren(...CUR.profiles.map((p) => h('option', { value: p.id }, p.name)));
+  $('#demoProf').addEventListener('change', paintDemo);
   $('#loginForm').addEventListener('submit', (e) => { e.preventDefault(); login($('#key').value); });
   $('#logout').addEventListener('click', logout);
   $('#unlockAll').addEventListener('click', () => setUnlocked(Sync.validBlocks, 'Todo desbloqueado'));

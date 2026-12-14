@@ -4,10 +4,10 @@
  * Las llamadas a Supabase (otro origen) NO pasan por aquí: siempre van a la red.
  * Al publicar cambios, sube VERSION para forzar la renovación.
  */
-const VERSION = 'imibic-aula-v4';
+const VERSION = 'imibic-aula-v5';
 const ASSETS = [
   './', 'index.html', 'presentador.html', 'styles.css', 'config.js', 'sync.js',
-  'content.js', 'app.js', 'presenter.js', 'manifest.webmanifest', 'icon.svg'
+  'content.js', 'demos.js', 'app.js', 'presenter.js', 'manifest.webmanifest', 'icon.svg'
 ];
 
 // Algunos hostings redirigen index.html → / ; una respuesta «redirigida» no puede servir

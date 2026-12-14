@@ -89,6 +89,8 @@ details>summary::-webkit-details-marker{margin-right:6px}
 details>.in{padding:0 14px 12px}
 .prompt,.snippet,.material{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.5;border-radius:10px;padding:12px 14px;margin:8px 0;max-height:60vh;overflow:auto}
 .prompt{background:var(--code);color:var(--code-ink)}
+.demo-step{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.demo-step h3{margin:0 0 6px;font-size:1rem}
 .prompt.bad{background:var(--bad-bg);color:var(--bad);max-height:none}
 .material,.snippet{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 .copied{color:#1c8a5a;font-weight:700}
