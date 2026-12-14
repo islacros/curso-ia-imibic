@@ -215,6 +215,33 @@
   $('#scriptSel').addEventListener('change', paintScript);
   $('#demoProf').replaceChildren(...CUR.profiles.map((p) => h('option', { value: p.id }, p.name)));
   $('#demoProf').addEventListener('change', paintDemo);
+
+  /* ---------------- QR para asistentes (pantalla completa para proyectar) ---------------- */
+  const qrUrl = new URL('./', location.href).href; // la portada de los asistentes (index.html)
+  let qrBack = null;
+  function openQR() {
+    const box = $('#qrBox');
+    if (!box.firstChild) {
+      try { box.innerHTML = window.QR.svg(qrUrl, { label: 'Código QR de ' + qrUrl }); }
+      catch (e) { box.textContent = 'No se pudo generar el QR.'; }
+      $('#qrUrl').textContent = qrUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    }
+    qrBack = document.activeElement;
+    $('#qrOverlay').hidden = false;
+    $('#qrClose').focus();
+    const el = document.documentElement;
+    if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+  }
+  function closeQR() {
+    $('#qrOverlay').hidden = true;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    if (qrBack && qrBack.focus) qrBack.focus();
+  }
+  $('#qrOpen').addEventListener('click', openQR);
+  $('#qrClose').addEventListener('click', closeQR);
+  $('#qrOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeQR(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#qrOverlay').hidden) closeQR(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !$('#qrOverlay').hidden) closeQR(); });
   $('#loginForm').addEventListener('submit', (e) => { e.preventDefault(); login($('#key').value); });
   $('#logout').addEventListener('click', logout);
   $('#unlockAll').addEventListener('click', () => setUnlocked(Sync.validBlocks, 'Todo desbloqueado'));

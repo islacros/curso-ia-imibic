@@ -132,6 +132,14 @@ table.codes td.c{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.3
 .login{max-width:440px;margin:40px auto}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.qr-overlay{position:fixed;inset:0;z-index:1000;background:#fff;color:#0b2a22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh;padding:3vh 3vw;text-align:center}
+.qr-overlay[hidden]{display:none}
+.qr-title{margin:0;font-size:clamp(1.4rem,4vh,3rem);color:#0b6e55}
+.qr-box{width:min(62vh,90vw);aspect-ratio:1}
+.qr-box svg{width:100%;height:100%;display:block}
+.qr-url{margin:0;font-weight:800;font-size:clamp(1.6rem,6.5vh,5rem);line-height:1.1;word-break:break-all;color:#000}
+.qr-hint{margin:0;font-size:clamp(1rem,3vh,2rem);color:#3a4f47}
+.qr-close{position:absolute;top:16px;right:16px;border-color:#0b6e55;color:#0b6e55;background:#fff}
 @media print{.top,.toast,.foot,button,.unlock{display:none!important}.card{break-inside:avoid;box-shadow:none}.prompt{background:#fff;color:#000;border:1px solid #999;max-height:none}}
 
 /* Móvil: cabecera compacta para dejar sitio al contenido */
